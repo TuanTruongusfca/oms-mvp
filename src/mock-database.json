@@ -1,0 +1,166 @@
+{
+  "products": [
+    {
+      "product_id": "LNS017",
+      "product_name": "Cooling Herbal Tea",
+      "brand": "Color Man",
+      "category": "Beverages",
+      "unit_price_usd": 12.50,
+      "carton_price_usd": 300.00,
+      "units_per_carton": 24,
+      "description": "Premium canned herbal tea for wholesale distribution"
+    },
+    {
+      "product_id": "LNS217",
+      "product_name": "Jinju Rice Cracker",
+      "brand": "Richy",
+      "category": "Snacks",
+      "unit_price_usd": 18.00,
+      "carton_price_usd": 216.00,
+      "units_per_carton": 12,
+      "description": "Crispy savory rice crackers"
+    },
+    {
+      "product_id": "LNS305",
+      "product_name": "Organic Dried Mango",
+      "brand": "Nature Green",
+      "category": "Dried Goods",
+      "unit_price_usd": 25.00,
+      "carton_price_usd": 500.00,
+      "units_per_carton": 20,
+      "description": "Natural sun-dried mango slices"
+    },
+    {
+      "product_id": "LNS412",
+      "product_name": "Premium Fish Sauce 500ml",
+      "brand": "Color Man",
+      "category": "Condiments",
+      "unit_price_usd": 8.50,
+      "carton_price_usd": 102.00,
+      "units_per_carton": 12,
+      "description": "Traditional fermented fish sauce"
+    }
+  ],
+  "customers": [
+    {
+      "customer_id": "CUST-001",
+      "customer_name": "Metro Food Wholesale Ltd",
+      "type": "Wholesale",
+      "contact_email": "orders@metrofood.com",
+      "address": "123 Commercial Dist, Industrial Zone 4"
+    },
+    {
+      "customer_id": "CUST-002",
+      "customer_name": "Shopee Marketplace Official Store",
+      "type": "E-Commerce",
+      "contact_email": "shopee-sync@storefront.com",
+      "address": "Fulfillment Hub Center #9"
+    }
+  ],
+  "inventory": [
+    {
+      "inventory_id": "INV-LOC-01",
+      "product_id": "LNS017",
+      "stock_cartons": 150,
+      "stock_units": 3600,
+      "reorder_threshold_cartons": 30,
+      "status": "IN_STOCK",
+      "aisle_location": "Aisle A-01"
+    },
+    {
+      "inventory_id": "INV-LOC-02",
+      "product_id": "LNS217",
+      "stock_cartons": 12,
+      "stock_units": 144,
+      "reorder_threshold_cartons": 25,
+      "status": "LOW_STOCK_ALERT",
+      "aisle_location": "Aisle B-04"
+    },
+    {
+      "inventory_id": "INV-LOC-03",
+      "product_id": "LNS305",
+      "stock_cartons": 85,
+      "stock_units": 1700,
+      "reorder_threshold_cartons": 20,
+      "status": "IN_STOCK",
+      "aisle_location": "Aisle C-02"
+    },
+    {
+      "inventory_id": "INV-LOC-04",
+      "product_id": "LNS412",
+      "stock_cartons": 200,
+      "stock_units": 2400,
+      "reorder_threshold_cartons": 40,
+      "status": "IN_STOCK",
+      "aisle_location": "Aisle D-05"
+    }
+  ],
+  "invoices": [
+    {
+      "invoice_id": "INV-2026-001",
+      "customer_id": "CUST-001",
+      "channel": "Wholesale",
+      "date": "2026-12-08",
+      "status": "SHIPPED",
+      "payment_status": "PAID",
+      "total_amount_usd": 1200.00,
+      "items": [
+        {
+          "product_id": "LNS017",
+          "quantity_cartons": 4,
+          "unit_price_carton": 300.00,
+          "subtotal_usd": 1200.00
+        }
+      ]
+    },
+    {
+      "invoice_id": "INV-2026-002",
+      "customer_id": "CUST-002",
+      "channel": "Marketplace (Shopee)",
+      "date": "2026-12-10",
+      "status": "UNSHIPPED",
+      "payment_status": "PENDING",
+      "total_amount_usd": 432.00,
+      "items": [
+        {
+          "product_id": "LNS217",
+          "quantity_cartons": 2,
+          "unit_price_carton": 216.00,
+          "subtotal_usd": 432.00
+        }
+      ]
+    }
+  ],
+  "inventory_transactions": [
+    {
+      "transaction_id": "TXN-00101",
+      "product_id": "LNS017",
+      "type": "EXPORT_OUT",
+      "qty_cartons": 4,
+      "reference_id": "INV-2026-001",
+      "timestamp": "2026-12-08T10:30:00Z",
+      "handled_by": "Warehouse Staff A"
+    },
+    {
+      "transaction_id": "TXN-00102",
+      "product_id": "LNS217",
+      "type": "REPLENISHMENT_IN",
+      "qty_cartons": 50,
+      "reference_id": "PO-2026-001",
+      "timestamp": "2026-12-05T14:15:00Z",
+      "handled_by": "Warehouse Staff B"
+    }
+  ],
+  "purchase_orders": [
+    {
+      "po_id": "PO-2026-002",
+      "product_id": "LNS217",
+      "product_name": "Jinju Rice Cracker",
+      "requested_cartons": 50,
+      "supplier_name": "Richy Manufacturing Co.",
+      "status": "PENDING_APPROVAL",
+      "created_at": "2026-12-10",
+      "trigger_reason": "Automated alert: Stock (12 cartons) below reorder threshold (25 cartons)"
+    }
+  ]
+}
