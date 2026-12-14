@@ -4,6 +4,8 @@
 **Phase 1 Focus:** Order Management System (OMS) MVP 1.0  
 **Author:** Technical Solution Team Member, SDL  
 **Timeline Constraint:** 72-Hour Sprint (Submission Deadline: Friday 12:00 PM)  
+**Live Dashboard:** [https://tuantruongusfca.github.io/oms-mvp/](https://tuantruongusfca.github.io/oms-mvp/)  
+**Source Code:** [https://github.com/TuanTruongusfca/oms-mvp](https://github.com/TuanTruongusfca/oms-mvp)  
 
 ---
 
@@ -92,22 +94,54 @@ To support full data integrity and ACID transactions, a 7-entity relational data
 
 ---
 
-## 5. Technical Architecture & Tech Stack Rationale
+## 5. Technical Architecture & Tech Stack
 
-To deliver a high-performance web app within the 72-hour constraint:
+### A. Delivered MVP 1.0 (Live)
 
-* **Frontend Framework:** **Next.js (React) + TailwindCSS**
-  * *Rationale:* Enables fast layout creation, responsive dashboard UI components, server-side rendering, and pre-built state management for complex forms.
-* **Backend API Layer:** **Node.js (Express) or FastAPI (Python)**
-  * *Rationale:* Lightweight RESTful API endpoints for rapid integration between sales creation and automated stock deduction logic.
-* **Database Engine:** **PostgreSQL / SQLite**
-  * *Rationale:* Relational architecture with foreign key constraints and transactional guarantees to prevent stock discrepancies during simultaneous order processing.
-* **Hosting & Deployment:** **Vercel / Cloudflare Pages**
-  * *Rationale:* Instant continuous deployment pipeline providing public HTTPS links for stakeholders to execute UAT.
+To get a working dashboard in front of stakeholders within the 72-hour window, MVP 1.0 runs entirely in the browser and is hosted for free on GitHub Pages:
+
+* **Frontend:** **React 18 + Vite 5 + Tailwind CSS v4**, with lucide-react icons.
+  * *Rationale:* Fast builds, a responsive dashboard UI, and a static site that any stakeholder can open with one link.
+* **Data Layer:** **Client-side state engine with browser `localStorage` persistence**, seeded from the mock catalog, inventory, customer, invoice and PO data.
+  * *Rationale:* Simulates the REST endpoints (create invoice, export/import stock, create PO) without a server, so UAT testers can run full workflows and reset the demo at any time.
+* **Hosting & Deployment:** **GitHub Pages** via the `gh-pages` package (`npm run deploy`).
+  * *Rationale:* Free public HTTPS link, redeployed in one command.
+
+### B. Target Production Architecture (Phase 2)
+
+Once UAT signs off on the workflows, the same UI moves onto a full backend:
+
+* **Frontend Framework:** **Next.js (React) + Tailwind CSS**, reusing the MVP components.
+* **Backend API Layer:** **Node.js (Express) or FastAPI (Python)**, exposing the endpoints the MVP simulates today.
+* **Database Engine:** **PostgreSQL**, with foreign keys and transactions so simultaneous orders cannot cause stock discrepancies.
+* **Hosting & Deployment:** **Vercel / Cloudflare Pages**, with continuous deployment for each release.
 
 ---
 
-## 6. Value-Add Creative Recommendations (Bonus Scope)
+## 6. Live Dashboard: Delivered Features
+
+**Open the dashboard:** [https://tuantruongusfca.github.io/oms-mvp/](https://tuantruongusfca.github.io/oms-mvp/)
+
+| Module | What it does |
+| :--- | :--- |
+| **Overview Dashboard** | KPI cards for total sales revenue, active catalog SKUs, total warehouse stock (cartons) and pending restock POs, plus a low-stock alert banner and recent invoices. |
+| **Product Catalog** | Product code, name, brand, category, unit price and units per carton, for issuing quotes. |
+| **Sales Invoices** | Create invoices for Wholesale B2B and marketplace customers. Each invoice automatically deducts the sold cartons from warehouse stock. |
+| **Warehouse Stock** | Stock by product and aisle location, each item's reorder threshold, and an In Stock / Low Stock status. Inbound shipments can be logged to restock. |
+| **Purchase Orders** | A draft PO for 50 cartons is created automatically when an invoice takes an item below its threshold. Approving the PO adds those cartons back to stock. |
+
+**Low-stock rule:** each product has its own reorder threshold, and an item is flagged as low stock when its cartons fall below it (for example, LNS017 below 30 cartons, LNS217 below 25).
+
+**UAT test script (about 5 minutes):**
+1. Open the dashboard and note the KPI cards and the low-stock alert.
+2. In **Sales Invoices**, create an invoice for a product and check that **Warehouse Stock** drops by the same number of cartons.
+3. Sell enough of a product to push it below its threshold, and confirm it shows as Low Stock and a draft PO appears in **Purchase Orders**.
+4. Approve the PO and confirm the stock goes back up.
+5. Click **Reset Demo Data** to return to the starting data.
+
+---
+
+## 7. Value-Add Creative Recommendations (Bonus Scope)
 
 1. **Automated Excel CSV Ingestion:** Allows warehouse personnel to upload existing spreadsheets directly into the web app, mapping columns to seed catalog and inventory balances automatically.
 2. **Real-time Low-Stock Alerts:** Highlights items in red on the dashboard when stock drops below threshold levels and offers a one-click "Generate Draft PO" button.
@@ -116,8 +150,10 @@ To deliver a high-performance web app within the 72-hour constraint:
 
 ---
 
-## 7. Delivery & Sprint Timeline
+## 8. Delivery & Sprint Timeline
 
-* **Day 1:** Database Schema setup, Seed Catalog Data ingestion, API endpoints scaffolding.
-* **Day 2:** Frontend Dashboard construction, Invoice Creation form, Stock In/Out calculation logic.
-* **Day 3:** Deployment to Vercel/Cloudflare, End-to-End UAT verification, Final Project Documentation.
+* **Day 1:** Data model design (7-entity ERD), seed catalog and inventory data, simulated API layer.
+* **Day 2:** Dashboard construction, invoice creation form, stock in/out deduction and auto-PO logic.
+* **Day 3:** Deployment to GitHub Pages, end-to-end UAT walkthrough, final project documentation.
+
+**Status:** MVP 1.0 delivered and live at [https://tuantruongusfca.github.io/oms-mvp/](https://tuantruongusfca.github.io/oms-mvp/).
